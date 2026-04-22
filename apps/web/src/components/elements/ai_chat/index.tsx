@@ -1,17 +1,17 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { type ChangeEvent, useState } from "react";
-import { MAX_MESSAGES, MOCK_RESPONSE } from "./consts";
-import type { AIChatProps, ChatMessage } from "./types";
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { type ChangeEvent, useState } from 'react';
+import { MAX_MESSAGES, MOCK_RESPONSE } from './consts';
+import type { AIChatProps, ChatMessage } from './types';
 
-function makeMessage(role: ChatMessage["role"], content: string): ChatMessage {
+function makeMessage(role: ChatMessage['role'], content: string): ChatMessage {
   return { id: crypto.randomUUID(), role, content };
 }
 
-export default function AIChat({ title = "AI Chat" }: AIChatProps) {
+export default function AIChat({ title = 'AI Chat' }: AIChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState('');
 
   const onSubmit = (event: ChangeEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -19,10 +19,14 @@ export default function AIChat({ title = "AI Chat" }: AIChatProps) {
     if (!text) return;
 
     setMessages((prev) => {
-      const next = [...prev, makeMessage("user", text), makeMessage("assistant", MOCK_RESPONSE)];
+      const next = [
+        ...prev,
+        makeMessage('user', text),
+        makeMessage('assistant', MOCK_RESPONSE),
+      ];
       return next.slice(Math.max(0, next.length - MAX_MESSAGES));
     });
-    setInput("");
+    setInput('');
   };
 
   return (
@@ -35,9 +39,12 @@ export default function AIChat({ title = "AI Chat" }: AIChatProps) {
             <p className="text-sm text-muted-foreground">Nessun messaggio.</p>
           )}
           {messages.map((message) => (
-            <div key={message.id} className={message.role === "user" ? "text-right" : "text-left"}>
+            <div
+              key={message.id}
+              className={message.role === 'user' ? 'text-right' : 'text-left'}
+            >
               <span className="text-xs font-medium text-muted-foreground">
-                {message.role === "user" ? "Tu" : "AI"}
+                {message.role === 'user' ? 'Tu' : 'AI'}
               </span>
               <p className="mt-0.5 text-sm">{message.content}</p>
             </div>

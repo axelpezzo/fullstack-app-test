@@ -1,9 +1,19 @@
-import { Button } from "@/components/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { BookOpen, ChevronDown, ChevronRight, FileText, Layers } from "lucide-react";
-import { useMemo, useState } from "react";
-import { FALLBACK_LABEL, INDENT_PX } from "./consts";
-import type { CourseTreeProps } from "./types";
+import { Button } from '@/components/ui/button';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import {
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  FileText,
+  Layers,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { FALLBACK_LABEL, INDENT_PX } from './consts';
+import type { CourseTreeProps } from './types';
 
 export default function CourseTree({
   course,
@@ -27,11 +37,20 @@ export default function CourseTree({
           <Collapsible
             key={unit.id}
             open={isUnitOpen}
-            onOpenChange={(open) => setOpenUnits((prev) => ({ ...prev, [unit.id]: open }))}
+            onOpenChange={(open) =>
+              setOpenUnits((prev) => ({ ...prev, [unit.id]: open }))
+            }
           >
             <CollapsibleTrigger asChild>
-              <Button variant="ghost" className="w-full justify-start gap-2 px-2 font-medium">
-                {isUnitOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+              <Button
+                variant="ghost"
+                className="w-full justify-start gap-2 px-2 font-medium"
+              >
+                {isUnitOpen ? (
+                  <ChevronDown size={14} />
+                ) : (
+                  <ChevronRight size={14} />
+                )}
                 <BookOpen size={14} />
                 {unit.title || FALLBACK_LABEL.unit}
               </Button>
@@ -60,7 +79,11 @@ export default function CourseTree({
                             variant="ghost"
                             className="w-full justify-start gap-2 px-2 text-sm"
                           >
-                            {isModuleOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                            {isModuleOpen ? (
+                              <ChevronDown size={12} />
+                            ) : (
+                              <ChevronRight size={12} />
+                            )}
                             <Layers size={12} />
                             {mod.title || FALLBACK_LABEL.module}
                           </Button>
@@ -76,7 +99,11 @@ export default function CourseTree({
                               .map((item) => (
                                 <li key={item.id}>
                                   <Button
-                                    variant={selectedContentId === item.id ? "secondary" : "ghost"}
+                                    variant={
+                                      selectedContentId === item.id
+                                        ? 'secondary'
+                                        : 'ghost'
+                                    }
                                     size="sm"
                                     className="w-full justify-start gap-2 px-2"
                                     onClick={() => onSelectContent(item.id)}

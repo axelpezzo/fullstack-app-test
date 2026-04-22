@@ -1,11 +1,16 @@
-import { defineEndpoint } from '@directus/extensions-sdk';
+import type { Knex } from 'knex';
+import type { Router, Request, Response } from 'express';
+
+interface DirectusRequest extends Request {
+  accountability?: { user?: string };
+}
 
 interface EnrollmentBody {
   course_id?: string;
 }
 
-export default defineEndpoint((router, { database }) => {
-  router.post('/', async (req, res) => {
+export default (router: Router, { database }: { database: Knex }) => {
+  router.post('/', async (req: DirectusRequest, res: Response) => {
     const userId = req.accountability?.user;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
@@ -33,7 +38,7 @@ export default defineEndpoint((router, { database }) => {
     return res.status(201).json(created);
   });
 
-  router.get('/mine', async (req, res) => {
+  router.get('/mine', async (req: DirectusRequest, res: Response) => {
     const userId = req.accountability?.user;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
@@ -47,4 +52,4 @@ export default defineEndpoint((router, { database }) => {
 
     return res.json({ data: rows });
   });
-});
+};

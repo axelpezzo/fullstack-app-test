@@ -1,15 +1,24 @@
 {
-  "name": "api",
+  "name": "enrollments",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "directus:extension": {
+    "type": "endpoint",
+    "path": "dist/index.js",
+    "source": "src/index.ts",
+    "host": "^11.0.0"
+  },
   "scripts": {
-    "seed": "tsx seed/index.ts"
+    "seed": "tsx seed/index.ts",
+    "build": "tsc"
   },
   "dependencies": {
     "@directus-webapp/types": "workspace:*"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "knex": "^3.2.9",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
   }

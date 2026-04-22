@@ -1,9 +1,9 @@
-import { DIRECTUS_URL } from "@/consts";
-import type { ContentItem } from "@/types";
-import { useEffect, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import { ViewerState } from "./types";
-import type { CourseViewerProps } from "./types";
+import { DIRECTUS_URL } from '@/consts';
+import type { ContentItem } from '@/types';
+import { useEffect, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import { ViewerState } from './types';
+import type { CourseViewerProps } from './types';
 
 export default function CourseViewer({ contentId }: CourseViewerProps) {
   const [state, setState] = useState<ViewerState>(ViewerState.Empty);
@@ -21,7 +21,7 @@ export default function CourseViewer({ contentId }: CourseViewerProps) {
 
     fetch(`${DIRECTUS_URL}/items/content/${contentId}`)
       .then((res) => {
-        if (!res.ok) throw new Error("Content not found");
+        if (!res.ok) throw new Error('Content not found');
         return res.json() as Promise<{ data: ContentItem }>;
       })
       .then((data) => {
@@ -40,15 +40,25 @@ export default function CourseViewer({ contentId }: CourseViewerProps) {
   }, [contentId]);
 
   if (state === ViewerState.Empty) {
-    return <p className="text-sm text-muted-foreground">Seleziona un contenuto dal menu.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">
+        Seleziona un contenuto dal menu.
+      </p>
+    );
   }
 
   if (state === ViewerState.Loading) {
-    return <p className="text-sm text-muted-foreground animate-pulse">Caricamento contenuto...</p>;
+    return (
+      <p className="text-sm text-muted-foreground animate-pulse">
+        Caricamento contenuto...
+      </p>
+    );
   }
 
   if (state === ViewerState.Error || !content) {
-    return <p className="text-sm text-destructive">Errore durante il caricamento.</p>;
+    return (
+      <p className="text-sm text-destructive">Errore durante il caricamento.</p>
+    );
   }
 
   return (

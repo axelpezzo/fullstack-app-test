@@ -1,10 +1,7 @@
 import AIChat from '@/components/elements/ai_chat';
 import CourseTree from '@/components/elements/course_tree';
 import CourseViewer from '@/components/elements/course_viewer';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { useCourse } from '@/hooks/useCourse';
-import { useEnrollment } from '@/hooks/useEnrollment';
 import { BookOpen, FileText, MessageSquare } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -25,7 +22,6 @@ export default function Layout() {
     null,
   );
   const [mobileTab, setMobileTab] = useState<MobileTab>('viewer');
-  const enrollment = useEnrollment();
 
   const firstContentId = useMemo(() => {
     if (!course) return null;
@@ -66,31 +62,6 @@ export default function Layout() {
               />
             )}
           </div>
-
-          {courseId && (
-            <>
-              <Separator />
-              <Button
-                onClick={() => enrollment.enroll(courseId)}
-                disabled={
-                  enrollment.status === 'loading' ||
-                  enrollment.status === 'enrolled'
-                }
-                variant={
-                  enrollment.status === 'enrolled' ? 'secondary' : 'default'
-                }
-                className="w-full"
-              >
-                {enrollment.status === 'loading' && 'Iscrizione...'}
-                {enrollment.status === 'enrolled' && 'Iscritto'}
-                {enrollment.status === 'error' && 'Riprova'}
-                {enrollment.status === 'idle' && 'Enroll'}
-              </Button>
-              {enrollment.status === 'error' && enrollment.message && (
-                <p className="text-xs text-destructive">{enrollment.message}</p>
-              )}
-            </>
-          )}
         </aside>
 
         {/* Center — content viewer */}
