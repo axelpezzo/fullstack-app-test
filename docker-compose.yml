@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: directus
+      POSTGRES_USER: directus
+      POSTGRES_PASSWORD: directus
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  directus:
+    image: directus/directus:11
+    ports:
+      - "8055:8055"
+    depends_on:
+      - postgres
+    environment:
+      SECRET: "replace-with-secure-secret"
+      DB_CLIENT: pg
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: directus
+      DB_USER: directus
+      DB_PASSWORD: directus
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin
+      ADMIN_TOKEN: "directus-local-admin-token"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:5173"
+      EXTENSIONS_PATH: /directus/extensions
+    volumes:
+      - ./apps/api/extensions:/directus/extensions
+      - ./apps/api/snapshots:/directus/snapshots
+
+volumes:
+  pgdata:
